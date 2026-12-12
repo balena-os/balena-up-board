@@ -1,4 +1,329 @@
 - commits:
+    - subject: Update layers/meta-balena to a5a9a808f885d90bde899d78209277657fb404aa
+      hash: fa52d8d6dcd4de7af897abd71b854f4343847c6c
+      body: Update layers/meta-balena
+      footer:
+        Changelog-entry: Update layers/meta-balena to a5a9a808f885d90bde899d78209277657fb404aa
+        changelog-entry: Update layers/meta-balena to a5a9a808f885d90bde899d78209277657fb404aa
+      author: balena-renovate[bot]
+      nested:
+        - commits:
+            - subject: Update balena-supervisor to v20.1.2
+              hash: 88a6533765f4faa389a23738fbec36921dbb1beb
+              body: |
+                Update balena-supervisor from 20.0.14 to 20.1.2
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested:
+                - commits:
+                    - subject: Apply request scope to volumes removed by cleanup-volumes
+                      hash: 580ce324ec98a275df5ac39bec783c3e46367c90
+                      body: >
+                        Protect all target state volumes regardless of the
+                        request scope and
+
+                        only remove volumes that belong to apps in scope of the
+                        request.
+                      footer:
+                        See: https://claude.ai/security/findings/find_01GZvqBm1Zfg3cKvRAeXgvW5
+                        see: https://claude.ai/security/findings/find_01GZvqBm1Zfg3cKvRAeXgvW5
+                        Change-type: patch
+                        change-type: patch
+                      author: Felipe Lalanne
+                      nested: []
+                  version: balena-supervisor-20.1.2
+                  title: ""
+                  date: 2026-12-10T17:50:32.170Z
+                - commits:
+                    - subject: Remove rslave propagation from ca-certificates feature mounts
+                      hash: ce81ccef7408ef0c040412904006a86f31e59093
+                      body: >
+                        rslave propagation is too broad and unnecessary, since
+                        changes to the
+
+                        host certificates require a container restart anyway.
+                        Leave propagation
+
+                        private and mount /usr/share/ca-certificates/balena
+                        read-only
+
+                        explicitly so the writable submount is not exposed.
+                      footer:
+                        Change-type: patch
+                        change-type: patch
+                      author: Felipe Lalanne
+                      nested: []
+                  version: balena-supervisor-20.1.1
+                  title: ""
+                  date: 2026-12-09T21:24:36.666Z
+                - commits:
+                    - subject: Add io.balena.features.ca-certificates feature label
+                      hash: 06ab038888d3781024d30ee67848295f5763ed22
+                      body: >
+                        Services with the label get the host CA store
+                        bind-mounted read-only:
+
+                        /etc/ssl/certs at /host/ssl/certs and
+                        /usr/share/ca-certificates at the
+
+                        same path (both with rslave propagation), and
+                        /etc/ca-certificates.conf
+
+                        at /host/ca-certificates.conf. SSL_CERT_FILE and
+                        SSL_CERT_DIR are set to
+
+                        the mounted bundle, overriding any service values, so
+                        the container
+
+                        trusts the host CAs, including a custom balenaRootCA.
+
+
+                        The binds use the long syntax, so the engine fails
+                        instead of creating
+
+                        a missing source path.
+
+
+                        The label is also enabled for the core-next service.
+                      footer:
+                        Change-type: minor
+                        change-type: minor
+                      author: Felipe Lalanne
+                      nested: []
+                  version: balena-supervisor-20.1.0
+                  title: ""
+                  date: 2026-12-04T22:14:22.599Z
+          version: meta-balena-9.3.5
+          title: ""
+          date: 2026-12-10T20:21:32.770Z
+        - commits:
+            - subject: "os-helpers: safe-reboot: read every override lock form"
+              hash: 37622d72351b183f271a6d92e95cafca6ba90139
+              body: >
+                safe_reboot reads the raw cloud config from the supervisor dump.
+
+
+                It arrives in several forms:
+
+
+                * As RESIN_OVERRIDE_LOCK "1" from the dashbaord, which failed
+                the
+
+                check for "true".
+
+                * As BALENA_SUPERVISOR_OVERRIDE_LOCK from CLI and API, never
+                read.
+
+
+                In both cases a HUP waited on a held update lock while the
+                supervisor overrode
+
+                it for application updates.
+
+
+                This commit reads the prefixed names and accept the values the
+                supervisor
+
+                treats as true. The safe-reboot test used "true", which hid the
+                failure.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+              nested: []
+          version: meta-balena-9.3.4
+          title: ""
+          date: 2026-12-08T17:18:19.589Z
+        - commits:
+            - subject: "initrdscripts: remove clk_ and pd_ignore_unused params before kexec"
+              hash: 203af86ce5c4bfc0e9d9893c9c1cc9be1a3e6a1c
+              body: >
+                On some devices we add clk_ignore_unused and pd_ignore_unsed
+                parameters
+
+                to prevent the bootloader from disabling devices it doesn't have
+
+                the drivers for. That's fine for the bootloader as it's
+                short-lived
+
+                but we don't want it for the final kernel with proper drivers.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Michal Toman <michalt@balena.io>
+                signed-off-by: Michal Toman <michalt@balena.io>
+              author: Michal Toman
+              nested: []
+            - subject: "hup-hooks: reset bootcount after updating the balena bootloader"
+              hash: 4e570b4ea04e989ebffb9b0e0c8a1e18728db8fe
+              body: >
+                Right now updating the balena bootloader during HUP does not
+                reset
+
+                bootcount. This is fine during regular operation, because it is
+
+                always reset to 0 by rollback-clear-bootcount.
+
+
+                There is a corner-case when migrating to the balena bootloader
+                though.
+
+                If the initial update fails for any reason and hits
+                rollback-altboot,
+
+                it leaves a stale bootenv file in the boot partition with
+                bootcount=3
+
+                already set. The rollback itself works and the old OS version
+                comes up
+
+                properly, however a subsequent attempt to update to the balena
+
+                bootloader reuses the stale bootenv file without resetting
+                bootcount.
+
+                That means it starts with bootcount=3 and immediately triggers
+
+                rollback-altboot, without trying to boot once.
+
+
+                This patch makes the HUP hook reset bootcount to 0 after the
+                balena
+
+                bootloader has been updated.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Michal Toman <michalt@balena.io>
+                signed-off-by: Michal Toman <michalt@balena.io>
+              author: Michal Toman
+              nested: []
+          version: meta-balena-9.3.3
+          title: ""
+          date: 2026-12-05T14:25:08.012Z
+        - commits:
+            - subject: "classes/resin-u-boot: Fix the crc32 command for Yocto 5.1 and U-Boot"
+              hash: 4ee37fb9779b85cd06b75294b26edf4e42cc2a42
+              body: >
+                Copy balena_check_crc32.c from UNPACKDIR, where sources are
+                unpacked
+
+                since Yocto 5.1, into the U-Boot tree and edit the copy, so the
+                task can
+
+                run again. For U-Boot versions without include/common.h, drop
+                the
+
+                common.h and config.h includes and add string.h.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: guille-vega <guillermo.vega@balena.io>
+                signed-off-by: guille-vega <guillermo.vega@balena.io>
+              author: guille-vega
+              nested: []
+            - subject: "classes/image_types_balena: Define a conversion command for sig"
+              hash: 818e7abbc2d14df69632f15722d03f1d7b042757
+              body: >
+                Since Yocto 6.0 (oe-core 76316c765d) parsing fails unless every
+                suffix
+
+                of an IMAGE_FSTYPES entry has a CONVERSION_CMD, which breaks
+
+                balenaos-img.sig. sig is not a conversion type, so the command
+                never
+
+                runs.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: guille-vega <guillermo.vega@balena.io>
+                signed-off-by: guille-vega <guillermo.vega@balena.io>
+              author: guille-vega
+              nested: []
+            - subject: "initramfs-framework, resin-init-flasher: Depend on libdevmapper"
+              hash: 68d8e8746a8292cb28af5287d2ad88acd12fa577
+              body: >
+                In wrynose the cryptsetup module and the flasher depend on all
+                of lvm2,
+
+                as meta-openembedded no longer packages lvm2-udevrules. They
+                only use
+
+                dmsetup and the device-mapper udev rules from libdevmapper, and
+                the LVM
+
+                tools add about 4 MiB to the initramfs. Package 11-dm.rules with
+
+                libdevmapper as well.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: guille-vega <guillermo.vega@balena.io>
+                signed-off-by: guille-vega <guillermo.vega@balena.io>
+              author: guille-vega
+              nested: []
+            - subject: "os-helpers-fs: Accept version 3 of the device-mapper udev rules"
+              hash: 81e18d9530eff0246ffd5b7545c34513d28e8046
+              body: >
+                wait4udev waits for DM_UDEV_RULES_VSN=2, but the lvm2 2.03.39
+                rules in
+
+                Yocto 6.0 set it to 3, so unlocking the encrypted partitions
+                times out
+
+                and the initramfs panics. Wait for the variable with any value.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: guille-vega <guillermo.vega@balena.io>
+                signed-off-by: guille-vega <guillermo.vega@balena.io>
+              author: guille-vega
+              nested: []
+            - subject: "initramfs-framework: Keep the /run mounted by init in prepare"
+              hash: 43faca9c0a3520bf87f10d1230dbc70bff60c4e3
+              body: >
+                Since Yocto 5.3 (oe-core 3a4bd7ddef) the initramfs init mounts
+                /run
+
+                before udev starts. Mounting another tmpfs over it in prepare
+                hides the
+
+                udev runtime directory, and the udev database entries of the
+                partitions
+
+                unlocked by cryptsetup are lost before switching to the root
+                filesystem.
+
+                systemd then never considers those devices ready,
+                rollback-health cannot
+
+                mount the inactive root, and secure boot devices do not roll
+                back.
+
+
+                When /run is already mounted, remount it with the options
+                prepare used
+
+                and set its mode, as finish moves it to the root filesystem.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: guille-vega <guillermo.vega@balena.io>
+                signed-off-by: guille-vega <guillermo.vega@balena.io>
+              author: guille-vega
+              nested: []
+          version: meta-balena-9.3.2
+          title: ""
+          date: 2026-12-04T13:05:46.961Z
+  version: 9.3.5
+  title: ""
+  date: 2026-12-12T12:46:38.085Z
+- commits:
     - subject: Update balena-yocto-scripts to bb941fbbf81d3a4dd1837ff211e7bfcb6e737741
       hash: f7ac26dd4b0505b5d5fb0372e1ba8c2664eefe4c
       body: Update balena-yocto-scripts

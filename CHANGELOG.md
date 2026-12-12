@@ -1,6 +1,62 @@
 Change log
 -----------
 
+# v9.3.5
+## (2026-12-12)
+
+
+<details>
+<summary> Update layers/meta-balena to a5a9a808f885d90bde899d78209277657fb404aa [balena-renovate[bot]] </summary>
+
+> ## meta-balena-9.3.5
+> ### (2026-12-10)
+> 
+> 
+> <details>
+> <summary> Update balena-supervisor to v20.1.2 [balena-renovate[bot]] </summary>
+> 
+>> ### balena-supervisor-20.1.2
+>> #### (2026-12-10)
+>> 
+>> * Apply request scope to volumes removed by cleanup-volumes [Felipe Lalanne]
+>> 
+>> ### balena-supervisor-20.1.1
+>> #### (2026-12-09)
+>> 
+>> * Remove rslave propagation from ca-certificates feature mounts [Felipe Lalanne]
+>> 
+>> ### balena-supervisor-20.1.0
+>> #### (2026-12-04)
+>> 
+>> * Add io.balena.features.ca-certificates feature label [Felipe Lalanne]
+>> 
+> 
+> </details>
+> 
+> 
+> ## meta-balena-9.3.4
+> ### (2026-12-08)
+> 
+> * os-helpers: safe-reboot: read every override lock form [Alex Gonzalez]
+> 
+> ## meta-balena-9.3.3
+> ### (2026-12-05)
+> 
+> * initrdscripts: remove clk_ and pd_ignore_unused params before kexec [Michal Toman]
+> * hup-hooks: reset bootcount after updating the balena bootloader [Michal Toman]
+> 
+> ## meta-balena-9.3.2
+> ### (2026-12-04)
+> 
+> * classes/resin-u-boot: Fix the crc32 command for Yocto 5.1 and U-Boot [guille-vega]
+> * classes/image_types_balena: Define a conversion command for sig [guille-vega]
+> * initramfs-framework, resin-init-flasher: Depend on libdevmapper [guille-vega]
+> * os-helpers-fs: Accept version 3 of the device-mapper udev rules [guille-vega]
+> * initramfs-framework: Keep the /run mounted by init in prepare [guille-vega]
+> 
+
+</details>
+
 # v9.3.1+rev2
 ## (2026-12-12)
 
